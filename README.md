@@ -4,6 +4,8 @@ A production-grade, full-stack Event Ticket Booking System built for the Incubyt
 
 This application features a **FastAPI (Python)** backend with a **MySQL** database, utilizing **Test-Driven Development (TDD)** for the core mathematical business logic. The frontend is a modern **React** Single Page Application styled with **Tailwind CSS**, featuring a custom Glassmorphism design system.
 
+![TicketX UI](./app_screenshot.png)
+
 ## ✨ Features
 
 - **Robust Backend:** RESTful API built with FastAPI and SQLAlchemy.
@@ -46,7 +48,8 @@ To run the tests:
 1. Go to the `backend` folder and activate the virtual environment.
 2. Run: `python -m pytest`
 
-*(Add a screenshot of your passing pytest output here - you can just run `python -m pytest` and take a picture of the green `1 passed` output).*
+
+![Test Report](./backend/test_report.png)
 
 ## 🤖 My AI Usage
 *(This is a mandatory section. Fill it in with exactly how you used me/GitHub Copilot).*
