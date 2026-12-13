@@ -1,22 +1,34 @@
 from fastapi import FastAPI, Depends, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from database import SessionLocal, engine
 import models, schemas
 from datetime import datetime
 
-# Create the database tables in MySQL
 models.Base.metadata.create_all(bind=engine)
-
-# Initialize the app (This fixes your ImportError)
 app = FastAPI()
 
-# Dependency to get the DB session
+# Allow React to talk to FastAPI
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 def get_db():
     db = SessionLocal()
     try:
         yield db
     finally:
         db.close()
+
+# --- THE MISSING ENDPOINT ---
+@app.get("/api/events")
+def get_events(db: Session = Depends(get_db)):
+    events = db.query(models.Event).all()
+    return events
 
 @app.post("/api/events")
 def create_event(event: schemas.EventCreate, db: Session = Depends(get_db)):
@@ -42,7 +54,6 @@ def book_tickets(event_id: int, request: schemas.BookingRequest, db: Session = D
     if request.tickets > event.seats_available:
         raise HTTPException(status_code=400, detail="Not enough seats available")
 
-    # The Math Transition: State Change
     event.seats_available -= request.tickets
     total_price = event.ticket_price * request.tickets
     
